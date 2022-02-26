@@ -4,11 +4,6 @@ const app = express()
 //Import MongoDB connection
 const archivoDB = require('./connection')
 
-//Import Routes archive and model user
-const userRoute = require('./routes/user') 
-
-app.use('/api/user', userRoute)
-
 //Import body-parser
 const bodyParser = require('body-parser')
 app.use(bodyParser.json())
@@ -18,6 +13,12 @@ const cors = require('cors');
 //MiddLewares
 app.use(cors());
 app.use(bodyParser.json());
+
+
+//Import Routes archive and model user
+const userRoute = require('./routes/user') 
+
+app.use('/api/user', userRoute)
 
 
 app.get('/',(req, res) => {
@@ -31,3 +32,6 @@ app.get('/',(req, res) => {
 app.listen(3006, function(){
     console.log("The server node has been runinig")
 })
+
+
+

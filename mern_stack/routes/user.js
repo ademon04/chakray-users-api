@@ -18,6 +18,7 @@ router.get('/test', (req, res) => {
     res.end('we make the difference')
 })
 
+//add user
 router.post('/adduser', (req, res) => {
     const newUser = new ModelUser({
         name: req.body.name,
@@ -33,4 +34,17 @@ router.post('/adduser', (req, res) => {
         }
     })
 })
+
+//Get all the users
+router.get('/getuser', (req, res)=>{
+    ModelUser.find({}, function(docs, err){
+        if(!err){
+            res.send(docs)
+        }else{
+            res.send(err)      
+        }
+    })
+})
+
+
 module.exports = router

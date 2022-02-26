@@ -18,7 +18,7 @@ function AddUser(){
          }
          console.log(User)
 
-         axios.post('http://localhost:3006/adduser', User)
+         axios.post('http://localhost:3006/api/user/adduser', User)
          .then(res => {
              alert(res.data)
          })
