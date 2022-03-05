@@ -46,5 +46,29 @@ router.get('/getuser', (req, res)=>{
     })
 })
 
+//Get user data
+router.post('/getuserdata', (req, res)=>{
+    ModelUser.find({_id:req.body._id}, function(docs, err){
+        if(!err){
+            res.send(docs)
+        }else{
+            res.send(err)      
+        }
+    })
+})
+
+
+//Update user
+router.post('/udateuser', (req, res) => {
+    
+    ModelUser.findOneAndUpdate({_id:req.body._id},{
+        name:req.body.name,
+        email:req.body.email,
+        phoneNumber:req.body.phoneNumber
+    })
+})
+
+
+
 
 module.exports = router

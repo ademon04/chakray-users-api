@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import uniquid from 'uniquid'
 import axios from 'axios'
 function AddUser(){
@@ -8,7 +8,10 @@ function AddUser(){
     const[name, setName]=useState('')
     const[email, setEmail]=useState('')
     const[phoneNumber, setphoneNumber]=useState('')
-
+    const[userlist, setUserList]=useState([])
+    useEffect(() => {
+getUser()
+    },[]);
     function AddUser(){
         var User = {
             name: name,
@@ -24,6 +27,18 @@ function AddUser(){
          })
          .then(err => {console.log(err)})
   }
+
+function getUser(){
+    axios.get('http://localhost:3006/api/user/getuser')
+    .then(res => {
+        console.log(res.data)
+  setUserList(res.data)
+
+    })
+    .then(err => {console.log(err)})  
+}
+
+
     return(
         <div className='container'>
             <div className='row'>
@@ -51,10 +66,12 @@ function AddUser(){
                      </div>
                      <button on onClick={AddUser} className="btn btn-succes">AddUser</button>
 
-
+  
                 </div>
             </div>
+            
             </div>
+
     )
 }
 export default AddUser;
