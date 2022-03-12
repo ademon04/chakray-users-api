@@ -59,16 +59,33 @@ router.post('/getuserdata', (req, res)=>{
 
 
 //Update user
-router.post('/udateuser', (req, res) => {
+router.post('/updateuser', (req, res) => {
     
     ModelUser.findOneAndUpdate({_id:req.body._id},{
         name:req.body.name,
         email:req.body.email,
         phoneNumber:req.body.phoneNumber
+    },(err)=>{
+        if(!err){
+            res.send('Update User')
+        }else{
+            res.send(err)      
+        }
     })
 })
 
 
+//Delete user
+router.post('/deleteuser', (req, res) => {
+    
+    ModelUser.findByIdAndDelete({_id:req.body._id}, (err) => {
+        if(!err){
+            res.send('Delete User')
+        }else{
+            res.send(err)      
+        }
+    })
+})
 
 
 module.exports = router

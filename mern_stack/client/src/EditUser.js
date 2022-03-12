@@ -11,7 +11,7 @@ function EditUser(){
     const[phoneNumber, setphoneNumber]=useState('')
 
     useEffect (() => {
-     axios.post('/api/user/getuserdata', {_id:params._id}).then(res => {
+     axios.post('http://localhost:3006/api/user/getuserdata', {_id:params._id}).then(res => {
          console.log(res.data[0])
          const userdata = res.data[0]
          setName(userdata.name)
@@ -28,7 +28,7 @@ function EditUser(){
         name: name,
             email: email,
             phoneNumber: phoneNumber,
-            IdUser: params._id
+            _id: params._id
     }
 
     //Request from axios

@@ -5,7 +5,7 @@ import UsersList from './UsersList';
 import AddUser from './AddUser';
 import EditUser from './EditUser';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+
 
 function App() {
   return (
@@ -38,9 +38,7 @@ function App() {
                   Add User
                 </a>
               </li>
-              {/* <Link to={`/user/AddUser`}>
-                <a className='nav-link'>AddUser</a>
-              </Link> */}
+             
             </ul>
           </div>
         </div>

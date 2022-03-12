@@ -1,7 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 function IndividualUser({ user }) {
+
+
+//Delete User
+function deleteuser(_Id){
+  axios.post('http://localhost:3006/api/user/deleteuser', {_id: _Id}).then(res => {
+    console.log(res.data)
+   alert(res.data)
+    }).catch(err =>{
+      console.log(err)
+    })
+}
+
   return (
     <div className='container'>
       <div className='row'>
@@ -16,7 +29,7 @@ function IndividualUser({ user }) {
             <li className='btn btn-success'>Edit</li>
           </Link>
           &nbsp;
-          <button className='btn btn-danger'>Delete</button>
+          <button className='btn btn-danger'onClick={()=>{deleteuser(user._id)}}>Delete</button>
           <hr className='mt-4'></hr>
         </div>
       </div>
