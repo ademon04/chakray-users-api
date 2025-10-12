@@ -1,0 +1,27 @@
+{
+  "name": "code-callenge_gbc",
+  "version": "1.0.0",
+  "description": "SMART Pump Backend API",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lowdb": "^1.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [
+    "api",
+    "smart-pump",
+    "backend"
+  ],
+  "author": "Tu Nombre",
+  "license": "ISC"
+}
